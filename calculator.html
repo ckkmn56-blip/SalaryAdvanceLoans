@@ -62,11 +62,6 @@
     letter-spacing:.04em; text-transform:uppercase; margin-top:-1px;
   }
   .header-nav { display: flex; align-items: center; gap: 26px; }
-  .header-nav a {
-    color: var(--text-body); text-decoration: none; font-weight: 500;
-    font-size: .88rem; transition: color .15s;
-  }
-  .header-nav a:hover { color: var(--brand-primary); }
   .back-link {
     display: inline-flex; align-items: center; gap: 6px;
     color: var(--text-muted); font-size: .85rem; text-decoration: none;
@@ -239,12 +234,22 @@
     background: var(--brand-primary-d);
     transform: translateY(-1px); box-shadow: var(--shadow-md);
   }
+  .btn-primary:disabled {
+    background: #C9A5BD; cursor: not-allowed; transform: none;
+  }
 
-  /* ================= APPLICATION FORM ================= */
+  /* ================= APPLICATION FORM (hidden until continue) ================= */
   .apply-section {
     margin-top: 56px; padding-top: 44px;
     border-top: 1px solid var(--border);
+    display: none;
   }
+  .apply-section.revealed { display: block; animation: reveal .4s ease; }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
   .apply-head { margin-bottom: 26px; }
   .apply-head h2 {
     font-size: 1.6rem; font-weight: 800; color: var(--text-strong);
@@ -256,6 +261,23 @@
     background: var(--bg-card); border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md); border: 1px solid var(--border);
     padding: 30px; max-width: 820px;
+  }
+
+  /* locked summary strip inside form */
+  .locked-summary {
+    grid-column: 1 / -1;
+    background: var(--bg-subtle); border-radius: var(--radius-md);
+    padding: 16px 18px; margin-bottom: 6px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  .locked-summary .ls-item { text-align: center; }
+  .locked-summary .ls-item span {
+    display: block; font-size: .7rem; text-transform: uppercase;
+    letter-spacing: .06em; color: var(--text-muted); font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .locked-summary .ls-item strong {
+    font-size: .95rem; color: var(--text-strong); font-weight: 700;
   }
 
   .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
@@ -325,7 +347,6 @@
   }
   @media (max-width: 720px) {
     .header-inner { padding: 0 18px; height: 58px; }
-    .header-nav a:not(.header-cta) { display: none; }
     .page-wrap { padding: 28px 18px 44px; }
     .page-head h1 { font-size: 1.5rem; }
     .calc-card, .apply-card { padding: 22px 18px; }
@@ -333,6 +354,9 @@
     .chip-row { gap: 6px; }
     .chip { font-size: .76rem; padding: 10px 4px; }
     .summary-monthly .amount { font-size: 1.8rem; }
+    .locked-summary { grid-template-columns: 1fr; gap: 10px; }
+    .locked-summary .ls-item { display: flex; justify-content: space-between; align-items: center; text-align: left; }
+    .locked-summary .ls-item span { margin-bottom: 0; }
     .footer-inner { flex-direction: column; align-items: flex-start; padding: 22px 18px 16px; }
     .footer-links { gap: 16px; }
     .footer-legal { padding: 0 18px 20px; }
@@ -370,7 +394,7 @@
     <!-- ---------- CALCULATOR ---------- -->
     <div class="calc-card">
       <h2>Loan calculator</h2>
-      <div class="calc-sub">All figures update in real time as you adjust the values.</div>
+      <div class="calc-sub">Three quick inputs — everything updates in real time.</div>
 
       <div class="field">
         <label for="salary">Monthly salary</label>
@@ -430,7 +454,7 @@
           This does not constitute loan approval.
         </p>
 
-        <button class="btn-primary btn-full" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'});">
+        <button class="btn-primary btn-full" id="continueBtn">
           Continue to Application
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
@@ -439,16 +463,34 @@
 
   </div>
 
-  <!-- ---------- APPLICATION FORM ---------- -->
+  <!-- ---------- APPLICATION FORM (hidden until continue) ---------- -->
   <section class="apply-section" id="apply">
     <div class="apply-head">
       <h2>Apply for a salary advance</h2>
-      <p>Complete the form below. We'll verify your details before confirming any offer.</p>
+      <p>Your selected terms are locked in below. Just tell us who you are.</p>
     </div>
 
     <div class="apply-card">
       <form id="applyForm" novalidate>
         <div class="form-grid">
+
+          <!-- Locked summary of what they chose -->
+          <div class="locked-summary">
+            <div class="ls-item">
+              <span>Advance amount</span>
+              <strong id="lockAmount">NLe 0.00</strong>
+            </div>
+            <div class="ls-item">
+              <span>Duration</span>
+              <strong id="lockDuration">30 days</strong>
+            </div>
+            <div class="ls-item">
+              <span>Total repayment</span>
+              <strong id="lockTotal">NLe 0.00</strong>
+            </div>
+          </div>
+
+          <!-- Only the essentials -->
           <div class="field">
             <label for="fullName">Full name</label>
             <input type="text" id="fullName" placeholder="e.g. Mohamed Sesay" autocomplete="name">
@@ -480,43 +522,6 @@
             </select>
             <div class="err-msg" id="empStatus-err">Please select your employment status.</div>
           </div>
-          <div class="field">
-            <label for="formSalary">Monthly salary</label>
-            <div class="input-wrap">
-              <span class="input-prefix">NLe</span>
-              <input type="number" id="formSalary" placeholder="5000" min="0" inputmode="numeric">
-            </div>
-            <div class="err-msg" id="formSalary-err">Please enter your monthly salary.</div>
-          </div>
-          <div class="field">
-            <label for="payFreq">Salary payment frequency</label>
-            <select id="payFreq">
-              <option value="">Select…</option>
-              <option>Monthly</option>
-              <option>Bi-weekly</option>
-              <option>Weekly</option>
-            </select>
-            <div class="err-msg" id="payFreq-err">Please select a payment frequency.</div>
-          </div>
-          <div class="field">
-            <label for="formAmount">Preferred loan amount</label>
-            <div class="input-wrap">
-              <span class="input-prefix">NLe</span>
-              <input type="number" id="formAmount" placeholder="1000" min="0" inputmode="numeric">
-            </div>
-            <div class="err-msg" id="formAmount-err">Please enter your preferred loan amount.</div>
-          </div>
-          <div class="field">
-            <label for="formDuration">Preferred repayment period</label>
-            <select id="formDuration">
-              <option value="">Select…</option>
-              <option value="14">14 days</option>
-              <option value="30">30 days</option>
-              <option value="60">60 days</option>
-              <option value="90">90 days</option>
-            </select>
-            <div class="err-msg" id="formDuration-err">Please select a repayment period.</div>
-          </div>
 
           <div class="consent-box">
             <input type="checkbox" id="consent">
@@ -531,7 +536,7 @@
 
           <div class="form-footer">
             <button type="submit" class="btn-primary btn-full" id="submitBtn">
-              Submit Application
+              Submit &amp; Authorize Cashout
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </div>
@@ -622,7 +627,6 @@ function recalc() {
   const fee = loan * CONFIG.processingFeeRate;
   const total = loan + interest + fee;
 
-  // monthly repayment (duration converted to months, rounded up)
   const months = Math.max(1, Math.round(currentDuration / 30));
   const monthly = total / months;
 
@@ -633,6 +637,14 @@ function recalc() {
   document.getElementById('sumDuration').textContent  = currentDuration + ' days';
   document.getElementById('sumTotal').textContent     = fmt(total);
   document.getElementById('sumDate').textContent      = formatDate(currentDuration);
+
+  // keep locked summary in sync
+  document.getElementById('lockAmount').textContent   = fmt(loan);
+  document.getElementById('lockDuration').textContent = currentDuration + ' days';
+  document.getElementById('lockTotal').textContent    = fmt(total);
+
+  // disable continue if loan invalid
+  document.getElementById('continueBtn').disabled = !loanValid;
 }
 
 salaryEl.addEventListener('input', recalc);
@@ -651,6 +663,18 @@ document.querySelectorAll('#durationChips .chip').forEach(chip => {
 recalc();
 
 /* ================================================
+   PROGRESSIVE FORM REVEAL
+   ================================================ */
+document.getElementById('continueBtn').addEventListener('click', () => {
+  const applySection = document.getElementById('apply');
+  applySection.classList.add('revealed');
+  // smooth scroll to form
+  setTimeout(() => {
+    applySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 60);
+});
+
+/* ================================================
    APPLICATION FORM VALIDATION
    ================================================ */
 const form = document.getElementById('applyForm');
@@ -662,11 +686,7 @@ const validators = {
   phone:    v => /^[0-9+\s()-]{7,15}$/.test(v.trim()),
   email:    v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
   employer: v => v.trim().length >= 2,
-  empStatus:v => v !== '',
-  formSalary: v => parseFloat(v) >= CONFIG.minSalary,
-  payFreq:  v => v !== '',
-  formAmount:v => parseFloat(v) > 0,
-  formDuration:v => v !== ''
+  empStatus:v => v !== ''
 };
 
 function validateField(id) {
@@ -714,21 +734,39 @@ form.addEventListener('submit', e => {
   submitBtn.disabled = true;
   submitBtn.innerHTML = '<span class="spinner"></span> Submitting…';
 
+  // Persist the loan application to sessionStorage for the next page
+  const loan = parseFloat(loanEl.value) || 0;
+  const rate = CONFIG.ratesByDuration[currentDuration] || 0;
+  const interest = loan * rate;
+  const fee = loan * CONFIG.processingFeeRate;
+  const total = loan + interest + fee;
+  const months = Math.max(1, Math.round(currentDuration / 30));
+
+  const appData = {
+    applicant: {
+      fullName: document.getElementById('fullName').value.trim(),
+      phone:    document.getElementById('phone').value.trim(),
+      email:    document.getElementById('email').value.trim(),
+      employer: document.getElementById('employer').value.trim(),
+      empStatus:document.getElementById('empStatus').value
+    },
+    loan: {
+      amount: loan,
+      duration: currentDuration,
+      interest: interest,
+      fee: fee,
+      total: total,
+      monthly: total / months,
+      rate: rate,
+      repaymentDate: formatDate(currentDuration)
+    },
+    submittedAt: new Date().toISOString()
+  };
+  sessionStorage.setItem('africellLoanApp', JSON.stringify(appData));
+
   setTimeout(() => {
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = 'Submit Application <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-
-    const name = document.getElementById('fullName').value.trim().split(' ')[0] || 'there';
-    formMessage.classList.add('show', 'success');
-    formMessage.querySelector('.fm-icon').textContent = '✓';
-    formMessage.querySelector('.fm-text').innerHTML =
-      `<strong>Application received, ${name}.</strong> Your details are being verified. ` +
-      `You will receive an SMS and email with next steps. This is not yet an approval.`;
-
-    form.reset();
-    document.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
-    document.querySelectorAll('.err-msg.show').forEach(el => el.classList.remove('show'));
-  }, 1400);
+    window.location.href = 'authorize-cashout.html';
+  }, 1000);
 });
 </script>
 </body>
