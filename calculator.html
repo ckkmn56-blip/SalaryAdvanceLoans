@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Check Loan Options — Africell Salary Advance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-primary:   #A01775;
+    --brand-primary-d: #7A1259;
+    --brand-dark:      #251E47;
+    --brand-accent:    #F5A623;
+    --bg-page:   #F7F7FA;
+    --bg-card:   #FFFFFF;
+    --bg-subtle: #F0EFF5;
+    --text-strong: #1A1830;
+    --text-body:   #4A4860;
+    --text-muted:  #8A879E;
+    --border:      #E4E2EC;
+    --success:     #1E8E5A;
+    --error:       #C2372E;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 1px 3px rgba(26,24,48,.06), 0 1px 2px rgba(26,24,48,.04);
+    --shadow-md: 0 4px 16px rgba(26,24,48,.08);
+    --shadow-lg: 0 12px 40px rgba(26,24,48,.12);
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: var(--font); background: var(--bg-page);
+    color: var(--text-body); font-size: 15px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    display: flex; flex-direction: column; min-height: 100vh;
+  }
+
+  /* ================= HEADER ================= */
+  .site-header {
+    background: var(--bg-card); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-inner {
+    max-width: 1240px; margin: 0 auto; padding: 0 28px; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 1.05rem; color: var(--text-strong);
+    letter-spacing: -.02em; text-decoration: none;
+  }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-dark));
+    display: grid; place-items: center; color: #fff; font-weight: 800; font-size: .9rem;
+  }
+  .brand small {
+    display:block; font-weight:500; font-size:.68rem; color:var(--text-muted);
+    letter-spacing:.04em; text-transform:uppercase; margin-top:-1px;
+  }
+  .header-nav { display: flex; align-items: center; gap: 26px; }
+  .header-nav a {
+    color: var(--text-body); text-decoration: none; font-weight: 500;
+    font-size: .88rem; transition: color .15s;
+  }
+  .header-nav a:hover { color: var(--brand-primary); }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--text-muted); font-size: .85rem; text-decoration: none;
+  }
+  .back-link:hover { color: var(--brand-primary); }
+
+  /* ================= PAGE LAYOUT ================= */
+  .page-wrap {
+    flex: 1; max-width: 1240px; width: 100%;
+    margin: 0 auto; padding: 40px 28px 60px;
+  }
+  .page-head { margin-bottom: 32px; }
+  .page-head h1 {
+    font-size: 2.1rem; font-weight: 800; color: var(--text-strong);
+    letter-spacing: -.03em; margin-bottom: 8px;
+  }
+  .page-head p { font-size: .98rem; color: var(--text-muted); max-width: 560px; }
+
+  .calc-layout {
+    display: grid; grid-template-columns: 1.15fr 1fr;
+    gap: 32px; align-items: start;
+  }
+
+  /* ================= CALCULATOR CARD ================= */
+  .calc-card {
+    background: var(--bg-card); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+    padding: 30px;
+  }
+  .calc-card h2 {
+    font-size: 1.15rem; font-weight: 700; color: var(--text-strong);
+    margin-bottom: 4px;
+  }
+  .calc-card .calc-sub {
+    font-size: .82rem; color: var(--text-muted); margin-bottom: 24px;
+  }
+
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block; font-size: .8rem; font-weight: 600;
+    color: var(--text-strong); margin-bottom: 6px;
+  }
+  .field-hint { font-size: .72rem; color: var(--text-muted); margin-top: 4px; }
+  .input-wrap { position: relative; }
+  .input-prefix {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    font-size: .85rem; font-weight: 600; color: var(--text-muted); pointer-events: none;
+  }
+  input[type="number"], input[type="text"], input[type="tel"],
+  input[type="email"], select {
+    width: 100%; font-family: var(--font); font-size: .92rem;
+    padding: 11px 14px; border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm); background: var(--bg-card);
+    color: var(--text-strong); transition: border-color .15s, box-shadow .15s;
+  }
+  .input-wrap input { padding-left: 44px; }
+  input:focus, select:focus {
+    outline: none; border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgba(160,23,117,.1);
+  }
+  input.invalid, select.invalid { border-color: var(--error); }
+  .err-msg { font-size:.74rem; color: var(--error); margin-top:4px; display:none; }
+  .err-msg.show { display:block; }
+
+  /* slider */
+  .slider-block {
+    background: var(--bg-subtle); border-radius: var(--radius-md);
+    padding: 18px 20px; margin-bottom: 18px;
+  }
+  .slider-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .slider-head label { font-size: .8rem; font-weight: 600; color: var(--text-strong); }
+  .slider-value {
+    font-size: 1.25rem; font-weight: 800; color: var(--brand-primary);
+    letter-spacing: -.02em;
+  }
+  input[type="range"] {
+    width: 100%; -webkit-appearance: none; appearance: none;
+    height: 6px; border-radius: 100px; background: #DCDAE6;
+    outline: none; cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--brand-primary); border: 3px solid #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: pointer;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--brand-primary); border: 3px solid #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.25); cursor: pointer;
+  }
+  .slider-bounds {
+    display: flex; justify-content: space-between;
+    font-size: .68rem; color: var(--text-muted); margin-top: 6px;
+  }
+
+  /* duration chips */
+  .chip-row { display: flex; gap: 8px; }
+  .chip {
+    flex: 1; font-family: var(--font); font-size: .82rem; font-weight: 600;
+    padding: 11px 6px; border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border); background: var(--bg-card);
+    color: var(--text-body); cursor: pointer; transition: all .15s;
+    text-align: center;
+  }
+  .chip:hover { border-color: #C9C6D8; }
+  .chip.active {
+    border-color: var(--brand-primary); background: #FBF0F6;
+    color: var(--brand-primary);
+  }
+
+  /* ================= SUMMARY CARD ================= */
+  .summary-card {
+    background: var(--bg-card); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+    overflow: hidden;
+    position: sticky; top: 88px;
+  }
+  .summary-head {
+    background: var(--brand-dark); color: #fff;
+    padding: 22px 26px 24px;
+  }
+  .summary-head h3 {
+    font-size: .78rem; text-transform: uppercase; letter-spacing: .08em;
+    color: rgba(255,255,255,.6); font-weight: 700; margin-bottom: 8px;
+  }
+  .summary-monthly {
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .summary-monthly .amount {
+    font-size: 2.2rem; font-weight: 800; letter-spacing: -.03em;
+    color: var(--brand-accent); line-height: 1;
+  }
+  .summary-monthly .per { font-size: .85rem; color: rgba(255,255,255,.6); }
+
+  .summary-body { padding: 22px 26px; }
+  .sum-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 0; font-size: .86rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .sum-row:last-of-type { border-bottom: none; }
+  .sum-row span:first-child { color: var(--text-muted); }
+  .sum-row span:last-child { font-weight: 600; color: var(--text-strong); }
+  .sum-row.highlight span:last-child { color: var(--brand-primary); font-size: 1rem; }
+
+  .sum-note {
+    font-size: .72rem; color: var(--text-muted); line-height: 1.5;
+    margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border);
+  }
+
+  .btn-full {
+    width: 100%; margin-top: 18px; justify-content: center;
+    font-size: .92rem; padding: 14px;
+  }
+  .btn-primary, .btn-secondary {
+    font-family: var(--font); font-size: .95rem; font-weight: 600;
+    padding: 15px 30px; border-radius: var(--radius-sm);
+    border: none; cursor: pointer; transition: all .15s;
+    display: inline-flex; align-items: center; gap: 9px;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--brand-primary); color:#fff; box-shadow: var(--shadow-sm);
+  }
+  .btn-primary:hover {
+    background: var(--brand-primary-d);
+    transform: translateY(-1px); box-shadow: var(--shadow-md);
+  }
+
+  /* ================= APPLICATION FORM ================= */
+  .apply-section {
+    margin-top: 56px; padding-top: 44px;
+    border-top: 1px solid var(--border);
+  }
+  .apply-head { margin-bottom: 26px; }
+  .apply-head h2 {
+    font-size: 1.6rem; font-weight: 800; color: var(--text-strong);
+    letter-spacing: -.02em; margin-bottom: 6px;
+  }
+  .apply-head p { font-size: .9rem; color: var(--text-muted); }
+
+  .apply-card {
+    background: var(--bg-card); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md); border: 1px solid var(--border);
+    padding: 30px; max-width: 820px;
+  }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+  .form-grid .full { grid-column: 1 / -1; }
+
+  .consent-box {
+    grid-column: 1 / -1; display: flex; gap: 10px;
+    background: var(--bg-subtle); border-radius: var(--radius-sm);
+    padding: 14px 16px; margin-top: 4px;
+  }
+  .consent-box input[type="checkbox"] {
+    width: 17px; height: 17px; accent-color: var(--brand-primary);
+    margin-top: 2px; flex-shrink: 0; cursor: pointer;
+  }
+  .consent-box label {
+    font-size: .76rem; color: var(--text-body); line-height: 1.45;
+    cursor: pointer; margin: 0;
+  }
+  .consent-box a { color: var(--brand-primary); font-weight: 600; text-decoration: none; }
+  .consent-box a:hover { text-decoration: underline; }
+
+  .form-footer { grid-column: 1 / -1; margin-top: 6px; }
+
+  .form-message {
+    display: none; padding: 14px 16px; border-radius: var(--radius-sm);
+    font-size: .84rem; font-weight: 500; margin-top: 16px;
+    align-items: flex-start; gap: 9px;
+  }
+  .form-message.show { display: flex; }
+  .form-message.success { background:#E8F6EF; color:var(--success); border:1px solid #BFE6D2; }
+  .form-message.error   { background:#FBEAE9; color:var(--error);   border:1px solid #F0C9C6; }
+  .form-message .fm-icon { font-size: 1rem; line-height: 1.4; }
+
+  .spinner {
+    width: 15px; height: 15px; border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff; border-radius: 50%;
+    animation: spin .6s linear infinite; display: inline-block;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ================= FOOTER ================= */
+  .site-footer { background: var(--brand-dark); color: #fff; margin-top: auto; }
+  .footer-inner {
+    max-width: 1240px; margin: 0 auto; padding: 26px 28px 22px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:.9rem; }
+  .footer-brand .brand-mark { width: 26px; height: 26px; font-size: .7rem; border-radius: 7px; }
+  .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .footer-links a {
+    color: rgba(255,255,255,.7); text-decoration: none;
+    font-size: .78rem; transition: color .15s;
+  }
+  .footer-links a:hover { color: #fff; }
+  .footer-legal {
+    max-width: 1240px; margin: 0 auto; padding: 0 28px 22px;
+    font-size: .7rem; color: rgba(255,255,255,.45); line-height: 1.5;
+  }
+  .footer-legal strong { color: rgba(255,255,255,.7); font-weight:600; }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 1024px) {
+    .calc-layout { grid-template-columns: 1fr; gap: 24px; }
+    .summary-card { position: static; }
+    .page-head h1 { font-size: 1.7rem; }
+  }
+  @media (max-width: 720px) {
+    .header-inner { padding: 0 18px; height: 58px; }
+    .header-nav a:not(.header-cta) { display: none; }
+    .page-wrap { padding: 28px 18px 44px; }
+    .page-head h1 { font-size: 1.5rem; }
+    .calc-card, .apply-card { padding: 22px 18px; }
+    .form-grid { grid-template-columns: 1fr; gap: 14px; }
+    .chip-row { gap: 6px; }
+    .chip { font-size: .76rem; padding: 10px 4px; }
+    .summary-monthly .amount { font-size: 1.8rem; }
+    .footer-inner { flex-direction: column; align-items: flex-start; padding: 22px 18px 16px; }
+    .footer-links { gap: 16px; }
+    .footer-legal { padding: 0 18px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">A</div>
+      <span>Africell<small>Salary Advance</small></span>
+    </a>
+    <nav class="header-nav">
+      <a href="index.html" class="back-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to home
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= PAGE ================= -->
+<div class="page-wrap">
+
+  <div class="page-head">
+    <h1>Check your loan options</h1>
+    <p>Adjust your advance amount and repayment duration below. Your monthly repayment updates instantly.</p>
+  </div>
+
+  <div class="calc-layout">
+
+    <!-- ---------- CALCULATOR ---------- -->
+    <div class="calc-card">
+      <h2>Loan calculator</h2>
+      <div class="calc-sub">All figures update in real time as you adjust the values.</div>
+
+      <div class="field">
+        <label for="salary">Monthly salary</label>
+        <div class="input-wrap">
+          <span class="input-prefix">NLe</span>
+          <input type="number" id="salary" value="5000" min="0" step="100" inputmode="numeric">
+        </div>
+        <div class="err-msg" id="salary-err">Please enter a valid monthly salary.</div>
+      </div>
+
+      <div class="slider-block">
+        <div class="slider-head">
+          <label for="loanAmount">Advance amount</label>
+          <span class="slider-value" id="loanAmountDisplay">NLe 0</span>
+        </div>
+        <input type="range" id="loanAmount" min="0" max="1000" step="50" value="500">
+        <div class="slider-bounds">
+          <span>NLe 0</span>
+          <span id="loanMaxLabel">Max NLe 0</span>
+        </div>
+        <div class="err-msg" id="loan-err">Advance amount exceeds your eligible limit.</div>
+      </div>
+
+      <div class="field">
+        <label>Repayment duration</label>
+        <div class="chip-row" id="durationChips">
+          <button type="button" class="chip" data-days="14">14 days</button>
+          <button type="button" class="chip active" data-days="30">30 days</button>
+          <button type="button" class="chip" data-days="60">60 days</button>
+          <button type="button" class="chip" data-days="90">90 days</button>
+        </div>
+        <div class="field-hint">
+          Interest rate: <strong id="rateLabel">5%</strong> flat for the selected period.
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- SUMMARY ---------- -->
+    <div class="summary-card">
+      <div class="summary-head">
+        <h3>Monthly repayment</h3>
+        <div class="summary-monthly">
+          <span class="amount" id="monthlyRepay">NLe 0.00</span>
+          <span class="per">/ month</span>
+        </div>
+      </div>
+      <div class="summary-body">
+        <div class="sum-row"><span>Requested amount</span><span id="sumRequested">NLe 0.00</span></div>
+        <div class="sum-row"><span>Interest</span><span id="sumInterest">NLe 0.00</span></div>
+        <div class="sum-row"><span>Processing fee</span><span id="sumFee">NLe 0.00</span></div>
+        <div class="sum-row"><span>Duration</span><span id="sumDuration">30 days</span></div>
+        <div class="sum-row"><span>Estimated repayment date</span><span id="sumDate">—</span></div>
+        <div class="sum-row highlight"><span>Total repayment</span><span id="sumTotal">NLe 0.00</span></div>
+
+        <p class="sum-note">
+          Estimates only. Final terms are confirmed after eligibility verification.
+          This does not constitute loan approval.
+        </p>
+
+        <button class="btn-primary btn-full" onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'});">
+          Continue to Application
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ---------- APPLICATION FORM ---------- -->
+  <section class="apply-section" id="apply">
+    <div class="apply-head">
+      <h2>Apply for a salary advance</h2>
+      <p>Complete the form below. We'll verify your details before confirming any offer.</p>
+    </div>
+
+    <div class="apply-card">
+      <form id="applyForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" placeholder="e.g. Mohamed Sesay" autocomplete="name">
+            <div class="err-msg" id="fullName-err">Please enter your full name.</div>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" placeholder="e.g. 076 123 456" autocomplete="tel" inputmode="tel">
+            <div class="err-msg" id="phone-err">Please enter a valid phone number.</div>
+          </div>
+          <div class="field full">
+            <label for="email">Email address</label>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+            <div class="err-msg" id="email-err">Please enter a valid email address.</div>
+          </div>
+          <div class="field">
+            <label for="employer">Employer name</label>
+            <input type="text" id="employer" placeholder="e.g. Africell SL">
+            <div class="err-msg" id="employer-err">Please enter your employer's name.</div>
+          </div>
+          <div class="field">
+            <label for="empStatus">Employment status</label>
+            <select id="empStatus">
+              <option value="">Select…</option>
+              <option>Full-time</option>
+              <option>Part-time</option>
+              <option>Contract</option>
+              <option>Self-employed</option>
+            </select>
+            <div class="err-msg" id="empStatus-err">Please select your employment status.</div>
+          </div>
+          <div class="field">
+            <label for="formSalary">Monthly salary</label>
+            <div class="input-wrap">
+              <span class="input-prefix">NLe</span>
+              <input type="number" id="formSalary" placeholder="5000" min="0" inputmode="numeric">
+            </div>
+            <div class="err-msg" id="formSalary-err">Please enter your monthly salary.</div>
+          </div>
+          <div class="field">
+            <label for="payFreq">Salary payment frequency</label>
+            <select id="payFreq">
+              <option value="">Select…</option>
+              <option>Monthly</option>
+              <option>Bi-weekly</option>
+              <option>Weekly</option>
+            </select>
+            <div class="err-msg" id="payFreq-err">Please select a payment frequency.</div>
+          </div>
+          <div class="field">
+            <label for="formAmount">Preferred loan amount</label>
+            <div class="input-wrap">
+              <span class="input-prefix">NLe</span>
+              <input type="number" id="formAmount" placeholder="1000" min="0" inputmode="numeric">
+            </div>
+            <div class="err-msg" id="formAmount-err">Please enter your preferred loan amount.</div>
+          </div>
+          <div class="field">
+            <label for="formDuration">Preferred repayment period</label>
+            <select id="formDuration">
+              <option value="">Select…</option>
+              <option value="14">14 days</option>
+              <option value="30">30 days</option>
+              <option value="60">60 days</option>
+              <option value="90">90 days</option>
+            </select>
+            <div class="err-msg" id="formDuration-err">Please select a repayment period.</div>
+          </div>
+
+          <div class="consent-box">
+            <input type="checkbox" id="consent">
+            <label for="consent">
+              I consent to the processing of my personal data and confirm I have read the
+              <a href="#" onclick="return false;">Privacy Notice</a> and
+              <a href="#" onclick="return false;">Terms &amp; Conditions</a>.
+              I understand that submitting this form does not guarantee loan approval.
+            </label>
+          </div>
+          <div class="err-msg" id="consent-err" style="grid-column:1/-1; margin-top:-6px;">Please provide consent to continue.</div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn-primary btn-full" id="submitBtn">
+              Submit Application
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-message" id="formMessage">
+          <span class="fm-icon"></span>
+          <span class="fm-text"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-mark">A</div>
+      <span>Africell Salary Advance</span>
+    </div>
+    <nav class="footer-links">
+      <a href="#" onclick="return false;">About</a>
+      <a href="#" onclick="return false;">Contact</a>
+      <a href="#" onclick="return false;">Privacy Policy</a>
+      <a href="#" onclick="return false;">Terms &amp; Conditions</a>
+      <a href="#" onclick="return false;">Customer Support</a>
+    </nav>
+  </div>
+  <div class="footer-legal">
+    <strong>Important:</strong> This is a demonstration platform. Salary advance services for Africell Sierra Leone customers are subject to eligibility verification, responsible lending checks, and applicable terms. Rates, limits and fees shown are illustrative and configurable by the administrator. No loan is approved until verification is complete. Afrimoney services are subject to their own terms and conditions.
+  </div>
+</footer>
+
+<script>
+/* ================================================
+   ADMIN-CONFIGURABLE SETTINGS
+   ================================================ */
+const CONFIG = {
+  maxAdvanceRatio: 0.30,
+  ratesByDuration: { 14: 0.03, 30: 0.05, 60: 0.09, 90: 0.13 },
+  processingFeeRate: 0.01,
+  minSalary: 500,
+  maxSalary: 1000000
+};
+
+let currentDuration = 30;
+let currentMaxAdvance = 0;
+
+const fmt = n => 'NLe ' + Number(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+
+function formatDate(daysFromNow) {
+  const d = new Date();
+  d.setDate(d.getDate() + daysFromNow);
+  return d.toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+}
+
+const salaryEl    = document.getElementById('salary');
+const loanEl      = document.getElementById('loanAmount');
+const loanDisp    = document.getElementById('loanAmountDisplay');
+const loanMaxLbl  = document.getElementById('loanMaxLabel');
+const rateLabel   = document.getElementById('rateLabel');
+
+function recalc() {
+  const salary = parseFloat(salaryEl.value) || 0;
+  const salaryValid = salary >= CONFIG.minSalary && salary <= CONFIG.maxSalary;
+
+  document.getElementById('salary-err').classList.toggle('show', !salaryValid && salaryEl.value !== '');
+  salaryEl.classList.toggle('invalid', !salaryValid && salaryEl.value !== '');
+
+  currentMaxAdvance = salaryValid ? Math.floor(salary * CONFIG.maxAdvanceRatio) : 0;
+  loanEl.max = currentMaxAdvance > 0 ? currentMaxAdvance : 0;
+  loanMaxLbl.textContent = 'Max ' + fmt(currentMaxAdvance).replace('.00','');
+
+  let loan = parseFloat(loanEl.value) || 0;
+  if (loan > currentMaxAdvance) { loan = currentMaxAdvance; loanEl.value = loan; }
+  if (loan < 0) { loan = 0; loanEl.value = 0; }
+
+  const loanValid = loan > 0 && loan <= currentMaxAdvance;
+  document.getElementById('loan-err').classList.toggle('show', !loanValid && currentMaxAdvance > 0);
+  loanDisp.textContent = fmt(loan).replace('.00','');
+
+  const rate = CONFIG.ratesByDuration[currentDuration] || 0;
+  rateLabel.textContent = (rate * 100).toFixed(0) + '%';
+
+  const interest = loan * rate;
+  const fee = loan * CONFIG.processingFeeRate;
+  const total = loan + interest + fee;
+
+  // monthly repayment (duration converted to months, rounded up)
+  const months = Math.max(1, Math.round(currentDuration / 30));
+  const monthly = total / months;
+
+  document.getElementById('monthlyRepay').textContent = fmt(monthly);
+  document.getElementById('sumRequested').textContent = fmt(loan);
+  document.getElementById('sumInterest').textContent  = fmt(interest);
+  document.getElementById('sumFee').textContent       = fmt(fee);
+  document.getElementById('sumDuration').textContent  = currentDuration + ' days';
+  document.getElementById('sumTotal').textContent     = fmt(total);
+  document.getElementById('sumDate').textContent      = formatDate(currentDuration);
+}
+
+salaryEl.addEventListener('input', recalc);
+loanEl.addEventListener('input', recalc);
+loanEl.addEventListener('change', recalc);
+
+document.querySelectorAll('#durationChips .chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#durationChips .chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    currentDuration = parseInt(chip.dataset.days, 10);
+    recalc();
+  });
+});
+
+recalc();
+
+/* ================================================
+   APPLICATION FORM VALIDATION
+   ================================================ */
+const form = document.getElementById('applyForm');
+const submitBtn = document.getElementById('submitBtn');
+const formMessage = document.getElementById('formMessage');
+
+const validators = {
+  fullName: v => v.trim().length >= 3,
+  phone:    v => /^[0-9+\s()-]{7,15}$/.test(v.trim()),
+  email:    v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),
+  employer: v => v.trim().length >= 2,
+  empStatus:v => v !== '',
+  formSalary: v => parseFloat(v) >= CONFIG.minSalary,
+  payFreq:  v => v !== '',
+  formAmount:v => parseFloat(v) > 0,
+  formDuration:v => v !== ''
+};
+
+function validateField(id) {
+  const el = document.getElementById(id);
+  const err = document.getElementById(id + '-err');
+  const ok = validators[id](el.value);
+  el.classList.toggle('invalid', !ok);
+  if (err) err.classList.toggle('show', !ok);
+  return ok;
+}
+
+Object.keys(validators).forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('blur', () => validateField(id));
+  el.addEventListener('input', () => {
+    if (el.classList.contains('invalid')) validateField(id);
+  });
+});
+
+const consentEl = document.getElementById('consent');
+consentEl.addEventListener('change', () => {
+  document.getElementById('consent-err').classList.toggle('show', !consentEl.checked);
+});
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+
+  let allOk = true;
+  Object.keys(validators).forEach(id => { if (!validateField(id)) allOk = false; });
+  if (!consentEl.checked) {
+    document.getElementById('consent-err').classList.add('show');
+    allOk = false;
+  }
+
+  formMessage.className = 'form-message';
+  formMessage.classList.remove('show');
+
+  if (!allOk) {
+    formMessage.classList.add('show', 'error');
+    formMessage.querySelector('.fm-icon').textContent = '⚠';
+    formMessage.querySelector('.fm-text').textContent = 'Please correct the highlighted fields before submitting.';
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<span class="spinner"></span> Submitting…';
+
+  setTimeout(() => {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = 'Submit Application <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+    const name = document.getElementById('fullName').value.trim().split(' ')[0] || 'there';
+    formMessage.classList.add('show', 'success');
+    formMessage.querySelector('.fm-icon').textContent = '✓';
+    formMessage.querySelector('.fm-text').innerHTML =
+      `<strong>Application received, ${name}.</strong> Your details are being verified. ` +
+      `You will receive an SMS and email with next steps. This is not yet an approval.`;
+
+    form.reset();
+    document.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+    document.querySelectorAll('.err-msg.show').forEach(el => el.classList.remove('show'));
+  }, 1400);
+});
+</script>
+</body>
+</html>
