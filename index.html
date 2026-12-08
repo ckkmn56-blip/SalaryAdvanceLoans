@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Africell Salary Advance — Access Your Salary Earlier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-primary:   #A01775;
+    --brand-primary-d: #7A1259;
+    --brand-dark:      #251E47;
+    --brand-accent:    #F5A623;
+
+    --bg-page:   #F7F7FA;
+    --bg-card:   #FFFFFF;
+    --bg-subtle: #F0EFF5;
+
+    --text-strong: #1A1830;
+    --text-body:   #4A4860;
+    --text-muted:  #8A879E;
+
+    --border:      #E4E2EC;
+    --success:     #1E8E5A;
+    --error:       #C2372E;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+
+    --shadow-sm: 0 1px 3px rgba(26,24,48,.06), 0 1px 2px rgba(26,24,48,.04);
+    --shadow-md: 0 4px 16px rgba(26,24,48,.08);
+    --shadow-lg: 0 12px 40px rgba(26,24,48,.12);
+
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: var(--font);
+    background: var(--bg-page);
+    color: var(--text-body);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    display: flex; flex-direction: column; min-height: 100vh;
+  }
+
+  /* ================= HEADER ================= */
+  .site-header {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-inner {
+    max-width: 1240px; margin: 0 auto;
+    padding: 0 28px; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 1.05rem; color: var(--text-strong);
+    letter-spacing: -.02em;
+  }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-dark));
+    display: grid; place-items: center;
+    color: #fff; font-weight: 800; font-size: .9rem;
+  }
+  .brand small {
+    display:block; font-weight:500; font-size:.68rem; color:var(--text-muted);
+    letter-spacing:.04em; text-transform:uppercase; margin-top:-1px;
+  }
+  .header-nav { display: flex; align-items: center; gap: 26px; }
+  .header-nav a {
+    color: var(--text-body); text-decoration: none; font-weight: 500;
+    font-size: .88rem; transition: color .15s;
+  }
+  .header-nav a:hover { color: var(--brand-primary); }
+  .header-cta {
+    background: var(--brand-primary); color: #fff !important;
+    padding: 9px 20px; border-radius: var(--radius-sm);
+    font-weight: 600 !important; font-size: .85rem !important;
+    transition: background .15s;
+  }
+  .header-cta:hover { background: var(--brand-primary-d); }
+
+  /* ================= HERO ================= */
+  .hero-section {
+    background: linear-gradient(160deg, #FBFAFD 0%, #F4EEF6 100%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-inner {
+    max-width: 1240px; margin: 0 auto;
+    padding: 64px 28px 72px;
+    display: grid; grid-template-columns: 1.1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+  .hero h1 {
+    font-size: 3.1rem; line-height: 1.08; font-weight: 800;
+    color: var(--text-strong); letter-spacing: -.035em; margin-bottom: 20px;
+  }
+  .hero h1 em { font-style: normal; color: var(--brand-primary); }
+  .hero-lede {
+    font-size: 1.12rem; color: var(--text-body);
+    max-width: 500px; margin-bottom: 32px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
+  .btn-primary, .btn-secondary {
+    font-family: var(--font); font-size: .95rem; font-weight: 600;
+    padding: 15px 30px; border-radius: var(--radius-sm);
+    border: none; cursor: pointer; transition: all .15s;
+    display: inline-flex; align-items: center; gap: 9px;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--brand-primary); color:#fff;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn-primary:hover {
+    background: var(--brand-primary-d);
+    transform: translateY(-1px); box-shadow: var(--shadow-md);
+  }
+  .btn-secondary {
+    background: var(--bg-card); color: var(--text-strong);
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
+
+  .hero-meta {
+    display: flex; gap: 22px; font-size: .82rem; color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .hero-meta svg { color: var(--success); }
+
+  /* hero visual card */
+  .hero-visual {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    padding: 28px;
+    position: relative;
+  }
+  .hv-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 22px;
+  }
+  .hv-header h3 { font-size: .92rem; font-weight: 700; color: var(--text-strong); }
+  .hv-badge {
+    font-size: .68rem; font-weight: 700; color: var(--success);
+    background: #E8F6EF; padding: 4px 10px; border-radius: 100px;
+    letter-spacing: .03em; text-transform: uppercase;
+  }
+  .hv-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 11px 0; border-bottom: 1px solid var(--border);
+    font-size: .85rem;
+  }
+  .hv-row:last-of-type { border-bottom: none; }
+  .hv-row span:first-child { color: var(--text-muted); }
+  .hv-row span:last-child { font-weight: 600; color: var(--text-strong); }
+  .hv-total {
+    background: var(--brand-dark); border-radius: var(--radius-md);
+    padding: 18px 20px; margin-top: 18px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    color: #fff;
+  }
+  .hv-total span:first-child { font-size: .82rem; color: rgba(255,255,255,.75); }
+  .hv-total span:last-child {
+    font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em;
+    color: var(--brand-accent);
+  }
+
+  /* ================= TRUST CAROUSEL ================= */
+  .trust-section {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 44px 28px;
+  }
+  .trust-inner { max-width: 1240px; margin: 0 auto; }
+  .trust-label {
+    text-align: center; font-size: .74rem; text-transform: uppercase;
+    letter-spacing: .1em; color: var(--text-muted); font-weight: 700;
+    margin-bottom: 26px;
+  }
+  .trust-carousel {
+    position: relative;
+    max-width: 720px; margin: 0 auto;
+    height: 130px;
+    overflow: hidden;
+  }
+  .trust-slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; gap: 20px;
+    padding: 22px 28px;
+    border-radius: var(--radius-lg);
+    opacity: 0; transform: translateY(14px) scale(.98);
+    transition: opacity .6s ease, transform .6s ease;
+    pointer-events: none;
+  }
+  .trust-slide.active {
+    opacity: 1; transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  .trust-slide .ts-icon {
+    width: 56px; height: 56px; border-radius: 16px;
+    display: grid; place-items: center; flex-shrink: 0;
+    color: #fff;
+  }
+  .trust-slide .ts-body h4 {
+    font-size: 1.15rem; font-weight: 800; color: var(--text-strong);
+    letter-spacing: -.02em; margin-bottom: 4px;
+  }
+  .trust-slide .ts-body p {
+    font-size: .86rem; color: var(--text-body); line-height: 1.5;
+  }
+  /* Africell brand colours per slide */
+  .trust-slide.s-secure    { background: linear-gradient(135deg, #FBF0F6, #F5E0EC); border: 1px solid #F0C9DD; }
+  .trust-slide.s-secure    .ts-icon { background: linear-gradient(135deg, var(--brand-primary), #C43B92); }
+  .trust-slide.s-fast      { background: linear-gradient(135deg, #F3F1F8, #E8E4F0); border: 1px solid #D9D3E5; }
+  .trust-slide.s-fast      .ts-icon { background: linear-gradient(135deg, var(--brand-dark), #4A3D7A); }
+  .trust-slide.s-transparent { background: linear-gradient(135deg, #FEF6E8, #FCEDD3); border: 1px solid #F4DDB0; }
+  .trust-slide.s-transparent .ts-icon { background: linear-gradient(135deg, #E8901A, var(--brand-accent)); }
+
+  .trust-dots {
+    display: flex; justify-content: center; gap: 8px; margin-top: 20px;
+  }
+  .trust-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border); border: none; cursor: pointer;
+    transition: all .3s; padding: 0;
+  }
+  .trust-dot.active {
+    background: var(--brand-primary); width: 24px; border-radius: 100px;
+  }
+
+  /* ================= FEATURES ================= */
+  .features-section { padding: 64px 28px; }
+  .features-inner { max-width: 1240px; margin: 0 auto; }
+  .section-head { text-align: center; margin-bottom: 44px; }
+  .section-head h2 {
+    font-size: 2rem; font-weight: 800; color: var(--text-strong);
+    letter-spacing: -.025em; margin-bottom: 10px;
+  }
+  .section-head p {
+    font-size: 1rem; color: var(--text-muted); max-width: 520px; margin: 0 auto;
+  }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+  }
+  .feature-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 28px;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow .2s, transform .2s;
+  }
+  .feature-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .feature-card .fc-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: var(--bg-subtle); color: var(--brand-primary);
+    display: grid; place-items: center; margin-bottom: 16px;
+  }
+  .feature-card h3 {
+    font-size: 1.02rem; font-weight: 700; color: var(--text-strong);
+    margin-bottom: 6px;
+  }
+  .feature-card p { font-size: .86rem; color: var(--text-body); line-height: 1.55; }
+
+  /* ================= HOW IT WORKS ================= */
+  .how-section {
+    background: var(--bg-card); border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); padding: 64px 28px;
+  }
+  .how-inner { max-width: 1240px; margin: 0 auto; }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    margin-top: 44px;
+  }
+  .step-card { text-align: center; padding: 0 12px; }
+  .step-card .sc-num {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-dark));
+    color: #fff; font-weight: 800; font-size: 1.2rem;
+    display: grid; place-items: center; margin: 0 auto 18px;
+    box-shadow: 0 4px 14px rgba(160,23,117,.3);
+  }
+  .step-card h3 {
+    font-size: 1.02rem; font-weight: 700; color: var(--text-strong);
+    margin-bottom: 6px;
+  }
+  .step-card p { font-size: .86rem; color: var(--text-body); line-height: 1.55; }
+
+  /* ================= CTA BANNER ================= */
+  .cta-section { padding: 64px 28px; }
+  .cta-inner {
+    max-width: 1000px; margin: 0 auto;
+    background: linear-gradient(135deg, var(--brand-dark), #3A2E6B);
+    border-radius: var(--radius-lg); padding: 52px 44px;
+    text-align: center; color: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+  .cta-inner h2 {
+    font-size: 1.9rem; font-weight: 800; letter-spacing: -.025em;
+    margin-bottom: 12px;
+  }
+  .cta-inner p {
+    font-size: 1rem; color: rgba(255,255,255,.8);
+    max-width: 540px; margin: 0 auto 28px;
+  }
+  .cta-inner .btn-primary {
+    background: var(--brand-accent); color: var(--brand-dark);
+    font-weight: 700;
+  }
+  .cta-inner .btn-primary:hover { background: #FFB84D; }
+
+  /* ================= FOOTER ================= */
+  .site-footer { background: var(--brand-dark); color: #fff; margin-top: auto; }
+  .footer-inner {
+    max-width: 1240px; margin: 0 auto; padding: 26px 28px 22px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:.9rem; }
+  .footer-brand .brand-mark { width: 26px; height: 26px; font-size: .7rem; border-radius: 7px; }
+  .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .footer-links a {
+    color: rgba(255,255,255,.7); text-decoration: none;
+    font-size: .78rem; transition: color .15s;
+  }
+  .footer-links a:hover { color: #fff; }
+  .footer-legal {
+    max-width: 1240px; margin: 0 auto; padding: 0 28px 22px;
+    font-size: .7rem; color: rgba(255,255,255,.45); line-height: 1.5;
+  }
+  .footer-legal strong { color: rgba(255,255,255,.7); font-weight:600; }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 36px; padding: 48px 28px 56px; }
+    .hero h1 { font-size: 2.4rem; }
+    .features-grid, .steps-grid { grid-template-columns: 1fr; gap: 16px; }
+  }
+  @media (max-width: 720px) {
+    .header-inner { padding: 0 18px; height: 58px; }
+    .header-nav a:not(.header-cta) { display: none; }
+    .header-cta { padding: 8px 16px; font-size: .8rem !important; }
+    .hero-inner { padding: 36px 18px 44px; }
+    .hero h1 { font-size: 1.9rem; }
+    .hero-lede { font-size: .98rem; }
+    .hero-actions { flex-direction: column; }
+    .hero-actions .btn-primary, .hero-actions .btn-secondary {
+      width: 100%; justify-content: center;
+    }
+    .trust-carousel { height: 170px; }
+    .trust-slide { flex-direction: column; text-align: center; padding: 20px; gap: 12px; }
+    .features-section, .how-section, .cta-section { padding: 44px 18px; }
+    .section-head h2, .cta-inner h2 { font-size: 1.5rem; }
+    .cta-inner { padding: 38px 24px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; padding: 22px 18px 16px; }
+    .footer-links { gap: 16px; }
+    .footer-legal { padding: 0 18px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand" style="text-decoration:none;">
+      <div class="brand-mark">A</div>
+      <span>Africell<small>Salary Advance</small></span>
+    </a>
+    <nav class="header-nav">
+      <a href="#how">How it works</a>
+      <a href="calculator.html" class="header-cta">Apply Now</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero-section">
+  <div class="hero-inner">
+    <div class="hero">
+      <h1>Get Access to Your<br><em>Salary Earlier</em></h1>
+      <p class="hero-lede">
+        Access a salary advance through a simple application process.
+        Transparent rates, flexible repayment, and funds sent straight to your Afrimoney wallet.
+      </p>
+      <div class="hero-actions">
+        <a href="calculator.html" class="btn-primary">
+          Apply for Salary Advance
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="calculator.html" class="btn-secondary">Check Loan Options</a>
+      </div>
+      <div class="hero-meta">
+        <span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          No hidden charges
+        </span>
+        <span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          Decision in minutes
+        </span>
+        <span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          Secure &amp; protected
+        </span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hv-header">
+        <h3>Example Advance</h3>
+        <span class="hv-badge">Illustrative</span>
+      </div>
+      <div class="hv-row"><span>Requested amount</span><span>NLe 1,500.00</span></div>
+      <div class="hv-row"><span>Interest (30 days)</span><span>NLe 75.00</span></div>
+      <div class="hv-row"><span>Processing fee</span><span>NLe 15.00</span></div>
+      <div class="hv-total">
+        <span>Total repayment</span>
+        <span>NLe 1,590.00</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST CAROUSEL ================= -->
+<section class="trust-section">
+  <div class="trust-inner">
+    <div class="trust-label">Why customers choose us</div>
+
+    <div class="trust-carousel" id="trustCarousel">
+      <div class="trust-slide s-secure active">
+        <div class="ts-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div class="ts-body">
+          <h4>Secure</h4>
+          <p>Your data is encrypted and protected with bank-grade security at every step.</p>
+        </div>
+      </div>
+
+      <div class="trust-slide s-fast">
+        <div class="ts-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="ts-body">
+          <h4>Fast</h4>
+          <p>Apply in under 3 minutes. Get a decision in minutes — not days.</p>
+        </div>
+      </div>
+
+      <div class="trust-slide s-transparent">
+        <div class="ts-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="ts-body">
+          <h4>Transparent</h4>
+          <p>Clear rates, clear fees, no surprises. You always know exactly what you'll repay.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-dots" id="trustDots">
+      <button class="trust-dot active" data-idx="0" aria-label="Slide 1"></button>
+      <button class="trust-dot" data-idx="1" aria-label="Slide 2"></button>
+      <button class="trust-dot" data-idx="2" aria-label="Slide 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="features-section">
+  <div class="features-inner">
+    <div class="section-head">
+      <h2>Built for your needs</h2>
+      <p>Everything you'd expect from a modern lending service — designed for Africell Sierra Leone customers.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="fc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>Flexible durations</h3>
+        <p>Choose repayment terms from 14 to 90 days, based on what fits your pay cycle.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        </div>
+        <h3>Direct to Afrimoney</h3>
+        <p>Approved advances are paid straight to your Afrimoney wallet — no bank visit needed.</p>
+      </div>
+      <div class="feature-card">
+        <div class="fc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Responsible lending</h3>
+        <p>We only offer advances you can afford, based on your salary and eligibility.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="how-section" id="how">
+  <div class="how-inner">
+    <div class="section-head">
+      <h2>How it works</h2>
+      <p>Three simple steps from application to funds.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="sc-num">1</div>
+        <h3>Check your eligibility</h3>
+        <p>Employed Africell customer with a regular salary and an active Afrimoney account.</p>
+      </div>
+      <div class="step-card">
+        <div class="sc-num">2</div>
+        <h3>Apply online</h3>
+        <p>Complete a short application and choose the advance amount and repayment term.</p>
+      </div>
+      <div class="step-card">
+        <div class="sc-num">3</div>
+        <h3>Get your funds</h3>
+        <p>Once verified, funds are paid to your Afrimoney wallet within minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Ready to access your salary earlier?</h2>
+    <p>Use our calculator to see your monthly repayment, then submit your application in minutes.</p>
+    <a href="calculator.html" class="btn-primary">
+      Check Loan Options
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="brand-mark">A</div>
+      <span>Africell Salary Advance</span>
+    </div>
+    <nav class="footer-links">
+      <a href="#" onclick="return false;">About</a>
+      <a href="#" onclick="return false;">Contact</a>
+      <a href="#" onclick="return false;">Privacy Policy</a>
+      <a href="#" onclick="return false;">Terms &amp; Conditions</a>
+      <a href="#" onclick="return false;">Customer Support</a>
+    </nav>
+  </div>
+  <div class="footer-legal">
+    <strong>Important:</strong> This is a demonstration platform. Salary advance services for Africell Sierra Leone customers are subject to eligibility verification, responsible lending checks, and applicable terms. Rates, limits and fees shown are illustrative and configurable by the administrator. No loan is approved until verification is complete. Afrimoney services are subject to their own terms and conditions.
+  </div>
+</footer>
+
+<script>
+/* ================================================
+   TRUST CAROUSEL — auto-rotate every 2 seconds
+   ================================================ */
+(function () {
+  const slides = document.querySelectorAll('.trust-slide');
+  const dots   = document.querySelectorAll('.trust-dot');
+  let current  = 0;
+  let timer    = null;
+  const INTERVAL = 2000; // 2 seconds
+
+  function goTo(idx) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = idx;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  function next() { goTo((current + 1) % slides.length); }
+
+  function start() {
+    stop();
+    timer = setInterval(next, INTERVAL);
+  }
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      goTo(parseInt(dot.dataset.idx, 10));
+      start(); // restart timer after manual navigation
+    });
+  });
+
+  // pause on hover (nice UX touch)
+  const carousel = document.getElementById('trustCarousel');
+  carousel.addEventListener('mouseenter', stop);
+  carousel.addEventListener('mouseleave', start);
+
+  start();
+})();
+</script>
+</body>
+</html>
